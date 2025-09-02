@@ -1,0 +1,63 @@
+from tkinter import *
+window= Tk()#start the window
+
+# Defining the functions
+
+def add(): # We add with this one
+    num1 = eval(FirstNumber.get())
+    num2 = eval(SecondNumber.get())
+    sum = numl + num2
+    ThirdNumber.set("Sum: " +str(sum))
+
+def sub(): # We subtract with this one
+    num1 = eval(FirstNumber.get())
+    num2 = eval(SecondNumber.get())
+    difference = numl - num2
+    ThirdNumber.set("Difference: " +str(difference))
+
+def mul(): # We multiply with this one
+    num1 = eval(FirstNumber.get())
+    num2 = eval(SecondNumber.get())
+    product = numl * num2
+    ThirdNumber.set("Product: " +str(product))
+
+    
+window.title('my first calculator')
+
+
+
+#Adding the label
+
+MyFirstLabel= Label(window, text = "First \nNumber: ")
+MyFirstLabel.grid(row=0, column=0)
+
+MySecondLabel = Label(window, text = "second \nNumber: ")
+MySecondLabel.grid( row = 0, column = 2)
+
+#Adding entry
+
+FirstNumber = StringVar()
+FirstEntry = Entry(window, width = 5, textvariable = FirstNumber)
+FirstEntry.grid(row=1, column=0)
+
+SecondNumber = StringVar()
+SecondEntry = Entry(window, width =5, textvariable = SecondNumber)
+SecondEntry.grid(row=1, column=2)
+
+#Adding entry
+
+ThirdNumber = StringVar()
+ThirdEntry = Entry(window,state = "readonly", width= 20, textvariable = ThirdNumber)
+ThirdEntry.grid(row=3, column=0, columnspan =3, padx = 40, pady = 5)
+
+#Adding Buttons
+
+btnAdd = Button(window, text='+', width=3, command=add)
+btnAdd.grid(row = 0, column = 1, padx = 15)
+
+btnSub = Button(window, text='-', width=3, command=sub)
+btnSub.grid(row = 1, column = 1, padx = 15)
+
+
+btnMul = Button(window, text='*', width=3, command=mul)
+btnMul.grid(row = 2, column = 1, padx = 15)
